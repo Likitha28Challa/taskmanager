@@ -1,4 +1,4 @@
-# taskmanager
+# New taskmanager
 Git and GitHub Team Project
 # Task Manager
 A simple task management application built by three team members.
