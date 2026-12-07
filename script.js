@@ -15,6 +15,7 @@ function addTask() {
     }
     tasks.push({ title: input.value.trim(), completed: false });
     input.value = "";
+    saveTasks();
     displayTasks();
 }
  
@@ -59,15 +60,31 @@ function editTask(index) {
     let newTitle = prompt("Edit task:", tasks[index].title);
     if (newTitle !== null && newTitle.trim() !== "") {
         tasks[index].title = newTitle.trim();
+        saveTasks();
         displayTasks();
     }
 }
 function deleteTask(index) {
     tasks.splice(index, 1);
+    saveTasks();
     displayTasks();
 }
 
 function completeTask(index) {
     tasks[index].completed = !tasks[index].completed;
+    saveTasks();
     displayTasks();
+}
+
+async function loadTasks() {
+    let response = await fetch("/api/tasks");
+    tasks = await response.json();
+    displayTasks();
+}
+async function saveTasks() {
+    await fetch("/api/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(tasks)
+    });
 }

@@ -1,0 +1,7 @@
+tasks.json
+__pycache__/
+*.pyc
+.env
+.venv/
+.vscode/
+*.log
