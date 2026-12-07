@@ -1,0 +1,47 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e8edf5;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: #2563eb;
+}
+
+input {
+    padding: 10px;
+    width: 55%;
+}
+
+button {
+    padding: 10px;
+    margin: 3px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+li {
+    padding: 10px;
+    margin: 10px 0;
+    background: #f1f5f9;
+    list-style: none;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
