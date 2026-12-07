@@ -19,6 +19,11 @@ function displayTasks() {
         let title = document.createElement("span");
         title.textContent = task.title;
         li.appendChild(title);
+        let editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.onclick = () => editTask(index);
+        li.appendChild(editButton);
+
         list.appendChild(li);
     });
     document.getElementById("summary").textContent =
@@ -28,3 +33,10 @@ function displayTasks() {
 }
  
 displayTasks();
+function editTask(index) {
+    let newTitle = prompt("Edit task:", tasks[index].title);
+    if (newTitle !== null && newTitle.trim() !== "") {
+        tasks[index].title = newTitle.trim();
+        displayTasks();
+    }
+}
