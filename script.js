@@ -27,6 +27,14 @@ function displayTasks() {
         deleteButton.textContent = "Delete";
         deleteButton.onclick = () => deleteTask(index);
         li.appendChild(deleteButton);
+        let completeButton = document.createElement("button");
+        completeButton.textContent = task.completed ? "Undo" : "Complete";
+        completeButton.onclick = () => completeTask(index);
+        li.appendChild(completeButton);
+        if (task.completed) {
+            title.classList.add("completed");
+        }
+
         list.appendChild(li);
     });
     document.getElementById("summary").textContent =
@@ -45,5 +53,10 @@ function editTask(index) {
 }
 function deleteTask(index) {
     tasks.splice(index, 1);
+    displayTasks();
+}
+
+function completeTask(index) {
+    tasks[index].completed = !tasks[index].completed;
     displayTasks();
 }
