@@ -1,4 +1,11 @@
 let tasks = [];
+let currentFilter = "all";
+
+function setFilter(filter) {
+    currentFilter = filter;
+    displayTasks();
+}
+
  
 function addTask() {
     let input = document.getElementById("taskInput");
@@ -15,6 +22,10 @@ function displayTasks() {
     let list = document.getElementById("taskList");
     list.innerHTML = "";
     tasks.forEach((task, index) => {
+
+        if (currentFilter === "pending" && task.completed) return;
+        if (currentFilter === "completed" && !task.completed) return;
+ 
         let li = document.createElement("li");
         let title = document.createElement("span");
         title.textContent = task.title;
